@@ -1,0 +1,63 @@
+@page "/completion"
+@using Hydra.Setup.Services.Completion
+@using Hydra.Setup.Services.Initialization
+@inject DatabaseInitialization Job
+@inject DeploymentChecks Checks
+
+<section class="finish">
+    <h1>@Text("FinishTitle")</h1>
+    <p>@Text("FinishDescription")</p>
+    <ol class="run-steps">
+        @foreach (var item in new (string Key, bool? Ready)[] {
+            ("DatabaseReady", Job.Completed ? true : null),
+            ("ApiReady", report?.Backend),
+            ("HomeReady", report?.Storefront),
+            ("LoginReady", report?.Login) })
+        {
+            <li data-state="@(item.Ready switch { true => "Done", false => "Stopped", _ => "Waiting" })">
+                <span aria-hidden="true">@(item.Ready switch { true => "✓", false => "!", _ => "–" })</span>
+                <strong>@Text(item.Key)</strong>
+                <small>@Text(item.Ready switch { true => "Done", false => "UnavailableService", _ => "Waiting" })</small>
+            </li>
+        }
+    </ol>
+    @if (report == null)
+    {
+        <p>@Text("FinishPending")</p>
+        <a href="/install/progress">← @Text("ProgressTitle")</a>
+    }
+    else
+    {
+        <p><bdi>@report.Origin</bdi></p>
+        @if (Context.Request.Query["failed"] == "1")
+        {
+            <p class="issue" role="alert">@Text("FinishFailed")</p>
+        }
+        @if (report.Ready)
+        {
+            <form method="post" action="/install/complete">
+                <AntiforgeryToken />
+                <input type="hidden" name="attempt" value="@Job.State!.Attempt" />
+                <label><input type="checkbox" name="confirm" value="yes" required /> @Text("ConfirmFinish")</label>
+                <button type="submit">@Text("LockSetup")</button>
+            </form>
+        }
+        else
+        {
+            <p>@Text("DeployFirst")</p>
+            <a href="/install/completion">@Text("CheckAgain")</a>
+        }
+    }
+</section>
+
+@code {
+    [CascadingParameter] private HttpContext Context { get; set; } = default!;
+    private DeploymentReport? report;
+    internal static readonly System.Resources.ResourceManager Labels = new("Hydra.Setup.Resources.Generation", typeof(Finish).Assembly);
+    internal static string Text(string key) => Labels.GetString(key, System.Globalization.CultureInfo.InvariantCulture) ?? key;
+    protected override async Task OnInitializedAsync()
+    {
+        if (Job.State is { Result: "Initialized" } state && !Job.Running)
+            report = await Checks.RunAsync(state, Context.RequestAborted);
+    }
+}

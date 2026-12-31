@@ -1,0 +1,64 @@
+@page "/payment"
+@inject ShopDraft Shop
+<section>
+    <h1>Payment gateway</h1>
+    <p>Choose an online payment provider for @Shop.Current.Currency or leave payments disabled. These preferences stay in setup until installation.</p>
+    <form id="payment" method="post" autocomplete="off" inert>
+        <AntiforgeryToken />
+        <div class="shop-fields">
+            @* Only online checkout needs a processor. Leave new installations disabled until configured. *@
+            <label>Payment method
+                <select name="paymentMethod">
+                    <option value="Disabled">Payments disabled</option>
+                    <option value="Online">Online payment</option>
+                </select>
+            </label>
+            <label id="provider-field" hidden>Payment provider
+                <select name="provider">
+                    <option value="">Choose a provider</option>
+                    <option>PayPal</option>
+                    <option>Zarinpal</option>
+                </select>
+            </label>
+            <div class="wide shop-fields" id="PayPal" hidden>
+                <label class="wide">PayPal environment
+                    <select name="mode"><option>Sandbox</option><option>Live</option></select>
+                </label>
+                <label class="wide">Client ID<input name="clientId" maxlength="512" spellcheck="false" /></label>
+                <PasswordField Id="paypal-secret" Name="clientSecret" Label="Client secret" />
+                @* Return to the storefront so it can resume the buyer session before calling ConfirmOrder. *@
+                <label class="wide">PayPal return URL
+                    <input readonly value="@(Shop.Current.Domain.Length == 0 ? "Set the shop domain first" : $"https://{Shop.Current.Domain}/payment/paypal/callback")" />
+                </label>
+                <div class="wide">
+                    @if (Shop.Current.Currency is not ("USD" or "EUR"))
+                    {
+                        <div class="result issue">PayPal needs USD or EUR in this wizard. Save your draft with the back button before changing the shop currency.</div>
+                    }
+                    <small>Use credentials from the selected PayPal app. Testing requests an access token only. Saving stores a draft. The running shop uses its deployed payment settings.</small>
+                    <button id="test" type="button">Test PayPal credentials</button>
+                    <div class="result" id="verification" role="status" hidden></div>
+                </div>
+            </div>
+            <div class="wide shop-fields" id="Zarinpal" hidden>
+                <label class="wide">Zarinpal environment
+                    <select name="zarinpalMode"><option>Sandbox</option><option>Live</option></select>
+                </label>
+                <PasswordField Id="merchant-id" Name="merchantId" Label="Merchant ID" />
+                <label class="wide">Callback URL
+                    <input readonly value="@(Shop.Current.Domain.Length == 0 ? "Set the shop domain first" : $"https://{Shop.Current.Domain}/payment/zarinpal/callback")" />
+                </label>
+                <small class="wide">The existing checkout uses IRT. Saving checks the merchant ID format only.</small>
+            </div>
+        </div>
+        <button type="submit">Save configuration</button>
+        <div class="result" id="result" role="status" hidden></div>
+        <div class="actions">
+            <a class="secondary" href="/install/notifications">← Notifications</a>
+            <a class="skip" href="/install/wallet">Skip</a>
+            <a href="/install/wallet">Wallet and gift cards →</a>
+        </div>
+    </form>
+</section>
+<script src="password.js"></script>
+<script type="module" src="payment.js"></script>

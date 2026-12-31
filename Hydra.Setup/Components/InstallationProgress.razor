@@ -1,0 +1,83 @@
+@page "/progress"
+@using System.Text.Json
+@using Hydra.Setup.Services.Initialization
+@inject DatabaseInitialization Job
+@inject ShopDraft Draft
+@{
+    var state = Job.State;
+    var running = Job.Running;
+    var complete = Job.Completed;
+    var result = Job.ResultKey;
+    using var document = state == null ? null : JsonDocument.Parse(state.Files.Backend);
+    var shop = document?.RootElement.GetProperty("GeneralSetting").GetProperty("ShopSetting");
+    var culture = System.Globalization.CultureInfo.InvariantCulture;
+    string Text(string key) => Labels.GetString(key, culture) ?? key;
+    var steps = DatabaseInitialization.Steps;
+    var active = state?.Step ?? 0;
+    var done = complete ? steps.Length : running ? active : Math.Min(active, 4);
+    var percent = 100 * done / steps.Length;
+}
+<section class="install-run" dir="ltr" lang="en">
+    <h1>@Text("ProgressTitle")</h1>
+    <div class="run-heading">
+        <bdi>@(shop?.GetProperty("Domain").GetString() ?? Draft.Current.Domain)</bdi>
+        <strong id="percentage">@percent%</strong>
+    </div>
+    <progress id="meter" max="100" value="@percent" aria-label="@Text("ProgressTitle")"></progress>
+    <p role="status" id="run-status">
+        @Text(state == null ? "GenerateFirst" : running ? "InProgress" : result ?? "Interrupted")
+    </p>
+    <ol class="run-steps">
+        @for (int index = 0; index < steps.Length; index++)
+        {
+            var status = index < done ? "Done" : state != null && index == active ? (running ? "Working" : "Stopped") : "Waiting";
+            <li data-state="@status">
+                <span aria-hidden="true">@(index < done ? "✓" : (index+1).ToString())</span>
+                <strong>@Text("Step" + steps[index])</strong>
+                <small>@Text(status)</small>
+            </li>
+        }
+    </ol>
+    @if (state == null)
+    {
+        <a href="/install/review">@Text("Review") →</a>
+    }
+    else if (running)
+    {
+        <p id="reconnect" hidden>@Text("Reconnect")</p>
+        <script src="progress.js" defer></script>
+    }
+    else if (complete)
+    {
+        <div class="actions"><a href="/install/completion">@Text("CheckDeployment") →</a></div>
+    }
+    else
+    {
+        @if (Context.Request.Query["retry"] == "failed")
+        {
+            <p role="alert">@Text("RetryFailed")</p>
+        }
+        <p>@Text("ResumeHint")</p>
+        <form method="post" action="/install/database/retry">
+            <AntiforgeryToken />
+            <input type="hidden" name="attempt" value="@state.Attempt" />
+            <PasswordField Id="retry-password" Name="password" Label="@Text("OwnerPassword")" MinLength="12" />
+            <button type="submit">@Text("Retry")</button>
+        </form>
+        @if (Job.CanCorrect)
+        {
+            <form method="post" action="/install/database/correct">
+                <AntiforgeryToken />
+                <input type="hidden" name="attempt" value="@state.Attempt" />
+                <button class="secondary" type="submit">@Text("Correct")</button>
+            </form>
+        }
+        <script src="password.js"></script>
+    }
+    @if (state == null) { <p><a href="/install/completion">@Text("CheckDeployment") →</a></p> }
+    <div hidden id="step-labels" data-done="@Text("Done")" data-working="@Text("Working")"></div>
+</section>
+@code {
+    [CascadingParameter] private HttpContext Context { get; set; } = default!;
+    private static readonly System.Resources.ResourceManager Labels = new("Hydra.Setup.Resources.Generation", typeof(InstallationProgress).Assembly);
+}

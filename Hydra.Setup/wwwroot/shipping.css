@@ -1,0 +1,18 @@
+.shipping .delivery {display:flex;align-items:center;gap:12px;padding:14px 18px;border:1px solid var(--line);border-radius:14px;margin-bottom:22px}
+.shipping .delivery svg {color:var(--accent)}
+.shipping .delivery span {color:var(--muted);font-size:12px}
+.shipping .columns {display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}
+.shipping .columns>* {min-width:0}
+.shipping .threshold-toggle {display:flex;align-items:center;gap:10px;cursor:pointer}
+.shipping input[type=checkbox] {width:18px;height:18px;margin:0;padding:0;accent-color:var(--primary)}
+.shipping aside {padding:20px;background:var(--canvas);border-radius:16px;border:1px solid var(--line)}
+.shipping h2 {font-size:17px;margin:0 0 4px}
+.shipping aside p {font-size:13px;margin:0 0 14px}
+.shipping table {width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.shipping :is(th,td) {text-align:left;padding:11px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.shipping th {color:var(--muted);font-size:12px}
+.shipping tr>:last-child {text-align:right;padding-left:8px;font-weight:600}
+.shipping td.free {color:var(--ok)}
+.shipping small {margin-top:7px}
+.shipping aside small {margin-top:16px}
+@media(max-width:740px){.shipping .columns {grid-template-columns:1fr;gap:20px}.shipping .delivery {gap:8px;padding:12px}.shipping .delivery span {display:none}}

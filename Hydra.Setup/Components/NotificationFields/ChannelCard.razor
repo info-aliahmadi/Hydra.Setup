@@ -1,0 +1,41 @@
+<div class="channel" id="@Channel">
+    <label class="channel-title">
+        <span>
+            <strong>@Title</strong> <b>@Badge</b>
+            <small>@Description</small>
+        </span>
+        <input type="checkbox" name="enabled" role="switch" aria-label="Enable @Title" aria-controls="@($"{Channel}-fields")" />
+    </label>
+    <fieldset id="@($"{Channel}-fields")" hidden disabled>
+        <div class="settings">@ChildContent</div>
+        <small>Tests use your current entries without saving this step. Wait 5 seconds between checks and 30 seconds between sends.</small>
+        <div class="checks">
+            <button type="button" class="probe">Test @Channel.ToUpperInvariant() connection</button>
+            <small>@(Channel == "imap" ? "Opens the inbox read-only without fetching messages." :
+                Channel == "sms" ? "Checks the Twilio account without sending a text." : "Checks login without sending email.")</small>
+        </div>
+        @if (Channel != "imap")
+        {
+            <div class="test-send">
+                <label>Test recipient
+                    <input type="@(Channel == "sms" ? "tel" : "email")" data-recipient
+                           placeholder="@(Channel == "sms" ? "+14155550123" : "you@example.com")" />
+                </label>
+                <button type="button" class="send">Send test @(Channel == "sms" ? "SMS" : "email")</button>
+            </div>
+            @if (Channel == "sms")
+            {
+                <small>Twilio may charge for each test SMS.</small>
+            }
+        }
+        <div class="result" role="status" hidden></div>
+    </fieldset>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Channel { get; set; } = "";
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter, EditorRequired] public string Badge { get; set; } = "";
+    [Parameter, EditorRequired] public string Description { get; set; } = "";
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

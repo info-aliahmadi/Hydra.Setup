@@ -1,0 +1,39 @@
+@page "/variants"
+<section class="variants">
+    <h1>Product variants</h1>
+    <p>Choose which options change a product’s price or stock. Filters help customers narrow their search.</p>
+    <form id="variants" inert>
+        <AntiforgeryToken />
+        <div class="toolbar">
+            <label>Shop template <select id="preset"></select></label>
+            <button type="button" class="soft" id="add">＋ Add attribute</button>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr>
+                    <th>Attribute</th><th>Enabled</th><th>Variant</th><th>Filter</th><th>Display</th><th>Actions</th>
+                </tr></thead>
+                <tbody id="options"></tbody>
+            </table>
+        </div>
+        <small>Drag rows to reorder, or focus a handle and use the up and down arrow keys.</small>
+        <div id="preview">
+            <h2>Storefront preview</h2>
+            <div id="selectors"></div>
+            <div class="purchase">
+                <button type="button" aria-label="Decrease quantity">−</button>
+                <output>1</output>
+                <button type="button" aria-label="Increase quantity">+</button>
+                <button type="button" disabled>Add to cart</button>
+            </div>
+        </div>
+        <button type="submit">Save configuration</button>
+        <div id="result" role="status" hidden></div>
+        <div class="actions">
+            <a class="secondary" href="/install/shop">← Shop configuration</a>
+            <a href="/install/shipping">Shipping →</a>
+        </div>
+    </form>
+    <VariantEditor />
+</section>
+<script type="module" src="variants.js"></script>

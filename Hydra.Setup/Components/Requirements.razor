@@ -1,0 +1,53 @@
+@page "/requirements"
+@rendermode InteractiveServer
+@inject SystemChecks Checks
+
+<section>
+    <h1>System checks</h1>
+    <p>These checks leave your services and database unchanged.</p>
+    <div role="status" class="summary" @key="runs">
+        <strong>@(runs == 0 ? "Initial checks complete" : $"Recheck {runs} complete")</strong>
+        <div>@results.Count(c => c.Ready) of @results.Length ready · @checkedAt UTC</div>
+        @if (runs > 0)
+        {
+            <div>@(changed ? "Results updated." : "No changes since the last check.")</div>
+        }
+    </div>
+    <div>
+        @foreach (var check in results)
+        {
+            <article><div><strong>@check.Name</strong><br />@check.Value</div>
+                <span class="@(check.Ready ? "ok" : "issue")">@(check.Ready ? "Ready" : "Review")</span></article>
+        }
+    </div>
+    <form class="actions" method="post" action="/install/requirements/continue" data-enhance="false">
+    <AntiforgeryToken />
+    <button class="secondary" type="button" disabled="@(!RendererInfo.IsInteractive)" @onclick="Refresh">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11a9 9 0 1 0-2 7M21 4v7h-7" />
+        </svg>
+        Run checks again
+    </button>
+    <button type="submit" class="skip" name="choice" value="skip">Skip</button>
+    <button type="submit" name="choice" value="continue">Database →</button>
+    </form>
+</section>
+@code {
+    private Check[] results = [];
+    private string checkedAt = "";
+    private int runs;
+    private bool changed;
+    protected override void OnInitialized() => ReadChecks();
+    private void Refresh()
+    {
+        runs++;
+        ReadChecks();
+    }
+    private void ReadChecks()
+    {
+        var next = Checks.Run().ToArray();
+        changed = !results.SequenceEqual(next);
+        results = next;
+        checkedAt = DateTime.UtcNow.ToString("HH:mm:ss");
+    }
+}

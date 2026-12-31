@@ -1,0 +1,27 @@
+<dialog id="editor" aria-labelledby="editor-title">
+    <form>
+        <h2 id="editor-title">Edit attribute</h2>
+        <div class="pair">
+            <label>Attribute name<input name="DisplayName" maxlength="100" required dir="auto" /></label>
+            <label>Unique key<input name="Key" maxlength="64" required pattern="[a-z][a-z0-9_\-]*" placeholder="ring_size" /></label>
+        </div>
+        <small>Start the key with a lowercase letter. Use lowercase letters, numbers, underscores or hyphens.</small>
+        <label>Display type<select name="DisplayType"></select></label>
+        <div class="flags">
+            <label><input name="IsEnabled" type="checkbox" /> Enabled</label>
+            <label><input name="IsVariant" type="checkbox" /> Variant</label>
+            <label><input name="Filterable" type="checkbox" /> Shop filter</label>
+        </div>
+        <label for="value">Default values</label>
+        <div id="chips"></div>
+        <div class="pair entry">
+            <input id="value" maxlength="100" placeholder="Add a value and press Enter" dir="auto" />
+            <button type="button" class="soft" id="append">＋ Add</button>
+        </div>
+        <small id="hint"></small>
+        <div class="actions">
+            <button type="button" class="soft" id="cancel">Cancel</button>
+            <button type="submit">Save attribute</button>
+        </div>
+    </form>
+</dialog>

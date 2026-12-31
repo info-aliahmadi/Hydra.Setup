@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="/install/" />
+    <title>Hydra Shop · Setup</title>
+    <ImportMap />
+    <link rel="stylesheet" href="setup.css" />
+    @if (Current.Path == "/variants")
+    {
+        <link rel="stylesheet" href="variants.css" />
+    }
+    @if (Current.Path == "/shipping")
+    {
+        <link rel="stylesheet" href="shipping.css" />
+    }
+    @if (Current.Path == "/notifications")
+    {
+        <link rel="stylesheet" href="notifications.css" />
+    }
+</head>
+<body>
+    <main>
+        <header>
+            <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true">
+                <rect width="38" height="38" rx="12" fill="var(--primary)" />
+                <path d="M12 10v18m14-18v18M12 21l14-4" stroke="white" stroke-width="4" />
+            </svg>
+            <strong>Hydra Shop</strong>
+            <span>Local setup</span>
+        </header>
+        @if (Current.Path is not ("/progress" or "/completion")) { <SetupProgress Steps="Steps" Index="Index" /> }
+        <script>
+            // Only the disclosure preference belongs in browser storage.
+            (() => {
+                const panel = document.querySelector('.setup-progress details');
+                if (!panel) return;
+                const key = 'hydra.setup.progress.open';
+                function restore() {
+                    try { panel.open = sessionStorage.getItem(key) === 'true'; } catch {}
+                }
+                restore();
+                window.addEventListener('pageshow', restore);
+                panel.addEventListener('toggle', () => {
+                    try { sessionStorage.setItem(key, String(panel.open)); } catch {}
+                });
+            })();
+        </script>
+        <Router AppAssembly="typeof(App).Assembly">
+            <Found Context="route"><RouteView RouteData="route" /></Found>
+        </Router>
+    </main>
+    @if (Current.Path == "/requirements")
+    {
+        <script src="@Assets["_framework/blazor.web.js"]"></script>
+    }
+</body>
+</html>
+@code {
+    [CascadingParameter] private HttpContext Context { get; set; } = default!;
+    private static readonly SetupStep[] Steps =
+    [
+        new("/", "Access"),
+        new("/requirements", "System checks"),
+        new("/database", "Database"),
+        new("/shop", "Shop"),
+        new("/variants", "Variants"),
+        new("/shipping", "Shipping"),
+        new("/notifications", "Notifications"),
+        new("/payment", "Payment"),
+        new("/wallet", "Wallet"),
+        new("/administrator", "Admin"),
+        new("/review", "Review"),
+        new("/progress", "Progress"),
+        new("/completion", "Finish")
+    ];
+
+    private int Index => Math.Max(0, Array.FindIndex(Steps, step =>
+        step.Path != "/" && Context.Request.Path.StartsWithSegments(step.Path)));
+    private SetupStep Current => Steps[Index];
+}

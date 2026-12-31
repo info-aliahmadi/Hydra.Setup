@@ -1,0 +1,29 @@
+.notifications .channel {border:1px solid var(--line);border-radius:16px;margin:14px 0;overflow:hidden}
+.notifications .channel:has([role=switch]:checked) {border-color:var(--accent)}
+.notifications .channel-title {display:flex;justify-content:space-between;align-items:center;gap:14px;cursor:pointer;padding:18px 22px}
+.notifications strong {font-size:16px}
+.notifications b {display:inline-block;background:var(--tint);color:var(--accent);width:auto;height:auto;border-radius:20px;padding:2px 9px;margin-left:6px;font-size:11px;vertical-align:middle}
+.notifications small {margin-top:5px}
+.notifications input[role=switch] {appearance:none;flex:none;width:44px;height:24px;padding:3px;background:var(--muted);cursor:pointer;border:none;margin:0}
+.notifications [role=switch]::after {content:"";display:block;width:18px;height:18px;background:white;border-radius:50%}
+.notifications [role=switch]:checked {background:var(--primary)}
+.notifications [role=switch]:checked::after {margin-left:20px}
+.notifications fieldset {margin:0;border:none;border-top:1px solid var(--line);min-width:0;padding:20px 22px}
+.notifications .settings {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.notifications .wide {grid-column:1/-1}
+.notifications input:not([type=checkbox]),.notifications select {display:block;width:100%;margin-top:6px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;letter-spacing:normal;text-transform:none;color:inherit;background:var(--paper)}
+.notifications .password {grid-column:auto}
+.notifications .password input[id] {padding-right:48px}
+.notifications .shared input {width:17px;height:17px;vertical-align:middle;margin:0 6px 0 0;accent-color:var(--primary)}
+.notifications .checks,.notifications .test-send {display:flex;gap:14px;align-items:center;margin-top:18px}
+.notifications .checks small {margin:0}
+.notifications .test-send {align-items:end;border-top:1px solid var(--line);padding-top:16px}
+.notifications .test-send label {flex:1}
+.notifications :is(.probe,.send) {width:auto;margin:0;color:var(--accent);background:var(--tint);padding:12px 18px}
+.notifications :is(.probe,.send):hover {box-shadow:inset 0 0 0 1px var(--accent)}
+.notifications .actions {border-top:1px solid var(--line);padding-top:20px}
+@media(max-width:620px){
+  .notifications .settings {grid-template-columns:1fr}
+  .notifications .checks,.notifications .test-send {flex-direction:column;align-items:stretch}
+  .notifications .channel-title,.notifications fieldset {padding:14px}
+}

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Hydra.Setup.Tests/Hydra.Setup.Tests.csproj" />
+  <Project Path="Hydra.Setup/Hydra.Setup.csproj" />
+</Solution>

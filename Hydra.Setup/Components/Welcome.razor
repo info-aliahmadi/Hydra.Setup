@@ -1,0 +1,20 @@
+@page "/"
+
+<section>
+    <h1>Set up your shop</h1>
+    <p>Enter the 12-character code from the terminal where you started Hydra Setup.</p>
+    <form method="post" action="/install/unlock">
+        <AntiforgeryToken />
+        <label for="code">Installation code</label>
+        <input id="code" name="code" required maxlength="12" autocomplete="one-time-code" spellcheck="false" aria-describedby="expiry" />
+        <small id="expiry">The code expires 15 minutes after setup starts.</small>
+        @if (Failed != null)
+        {
+            <p role="alert">Code invalid or expired. Restart setup for a new code after five failed attempts.</p>
+        }
+        <button>Continue →</button>
+    </form>
+</section>
+@code {
+    [SupplyParameterFromQuery(Name = "failed")] public string? Failed { get; set; }
+}

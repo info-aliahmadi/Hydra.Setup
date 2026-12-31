@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Title" xml:space="preserve"><value>إعدادات بيئة الإنتاج</value></data>
+  <data name="Hint" xml:space="preserve"><value>أنشئ الإعدادات بعد مراجعة الخطوات المطلوبة. لن يبدأ التثبيت الآن.</value></data>
+  <data name="Generate" xml:space="preserve"><value>إنشاء الإعدادات</value></data>
+  <data name="Ready" xml:space="preserve"><value>تم إنشاء الإعدادات</value></data>
+  <data name="Failed" xml:space="preserve"><value>تعذر إنشاء الإعدادات. راجع القيم المحفوظة وحاول مرة أخرى.</value></data>
+  <data name="Private" xml:space="preserve"><value>تُحفظ الملفات مشفرة في هذه الجلسة وتُحذف عند انتهائها أو إيقاف برنامج التثبيت. لم تتغير قاعدة البيانات أو الملفات الحالية.</value></data>
+  <data name="Disabled" xml:space="preserve"><value>معطل</value></data>
+  <data name="Payment" xml:space="preserve"><value>بوابة الدفع</value></data>
+  <data name="Currency" xml:space="preserve"><value>العملة</value></data>
+  <data name="Files" xml:space="preserve"><value>الملفات الجاهزة</value></data>
+  <data name="Review" xml:space="preserve"><value>مراجعة الإعدادات</value></data>
+  <data name="Pending" xml:space="preserve"><value>أكمل الأقسام أعلاه قبل إنشاء الملفات.</value></data>
+  <data name="Initialize" xml:space="preserve"><value>تهيئة قاعدة البيانات</value></data>
+  <data name="Explain" xml:space="preserve"><value>سيتم إنشاء قاعدة البيانات عند الطلب وتطبيق الترحيلات وحفظ المدير والإعدادات وخيارات المنتجات. ستبقى حزمة مشفرة على الخادم.</value></data>
+  <data name="ConfirmDatabase" xml:space="preserve"><value>أؤكد أن قاعدة البيانات أعلاه مخصصة لهذا المتجر الجديد.</value></data>
+  <data name="GenerateFirst" xml:space="preserve"><value>أنشئ الإعدادات أولا لتفعيل التهيئة.</value></data>
+  <data name="Initialized" xml:space="preserve"><value>تمت تهيئة قاعدة البيانات وحفظ المدير والإعدادات وخيارات المنتجات. لم يتم النشر بعد.</value></data>
+  <data name="Stale" xml:space="preserve"><value>تغيرت الإعدادات أو انتهت صلاحيتها. أنشئها مجددا.</value></data>
+  <data name="InvalidTarget" xml:space="preserve"><value>تحقق من اسم قاعدة البيانات وإعداداتها.</value></data>
+  <data name="NotEmpty" xml:space="preserve"><value>قاعدة البيانات مستخدمة. اختر قاعدة فارغة.</value></data>
+  <data name="Busy" xml:space="preserve"><value>التهيئة جارية. حدّث الصفحة للتحقق من الحالة.</value></data>
+  <data name="Missing" xml:space="preserve"><value>قاعدة البيانات غير موجودة. تحقق من الاسم أو فعّل الإنشاء.</value></data>
+  <data name="Access" xml:space="preserve"><value>تحقق من اتصال PostgreSQL والصلاحيات.</value></data>
+  <data name="Migration" xml:space="preserve"><value>فشل تطبيق الترحيلات. تحقق من الصلاحيات قبل المحاولة مجددا.</value></data>
+  <data name="Owner" xml:space="preserve"><value>تعذر إنشاء المدير. تحقق من الحساب وكلمة المرور.</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>خدمة التهيئة غير متاحة. تحقق من مجلد تثبيت الخادم.</value></data>
+  <data name="InitializeFailed" xml:space="preserve"><value>لم تكتمل التهيئة. تحقق من إعدادات التثبيت وحاول مجددا.</value></data>
+  <data name="ProgressTitle" xml:space="preserve"><value>تقدم التثبيت</value></data>
+  <data name="InProgress" xml:space="preserve"><value>يستمر التثبيت عند تحديث الصفحة أو إغلاقها.</value></data>
+  <data name="Interrupted" xml:space="preserve"><value>توقف التثبيت. استأنف باستخدام آخر إعدادات مؤكدة.</value></data>
+  <data name="StepPrepared" xml:space="preserve"><value>تحضير الإعدادات</value></data>
+  <data name="StepConnect" xml:space="preserve"><value>الاتصال بقاعدة PostgreSQL</value></data>
+  <data name="StepClaim" xml:space="preserve"><value>فحص قاعدة البيانات وقفلها</value></data>
+  <data name="StepMigrate" xml:space="preserve"><value>تطبيق ترحيلات قاعدة البيانات</value></data>
+  <data name="StepSettings" xml:space="preserve"><value>تهيئة إعدادات المتجر</value></data>
+  <data name="StepVariants" xml:space="preserve"><value>إعداد خيارات المنتجات</value></data>
+  <data name="StepAdministrator" xml:space="preserve"><value>إنشاء حساب المدير</value></data>
+  <data name="StepVerify" xml:space="preserve"><value>التحقق وحفظ التغييرات</value></data>
+  <data name="Done" xml:space="preserve"><value>تم</value></data>
+  <data name="Working" xml:space="preserve"><value>قيد التنفيذ</value></data>
+  <data name="Stopped" xml:space="preserve"><value>متوقف</value></data>
+  <data name="Waiting" xml:space="preserve"><value>قيد الانتظار</value></data>
+  <data name="Reconnect" xml:space="preserve"><value>انقطع الاتصال. جارٍ إعادة الاتصال…</value></data>
+  <data name="RetryFailed" xml:space="preserve"><value>حدّث الصفحة وتحقق من طول كلمة المرور.</value></data>
+  <data name="ResumeHint" xml:space="preserve"><value>سيتم الاحتفاظ بالترحيلات المطبقة وإعادة الخطوات غير المحفوظة. أدخل كلمة مرور المدير من 12 حرفًا على الأقل. لن يتم تغيير كلمة مرور حساب موجود.</value></data>
+  <data name="OwnerPassword" xml:space="preserve"><value>كلمة مرور المدير</value></data>
+  <data name="Retry" xml:space="preserve"><value>استئناف التثبيت</value></data>
+  <data name="Correct" xml:space="preserve"><value>تعديل إعدادات قاعدة البيانات</value></data>
+</root>

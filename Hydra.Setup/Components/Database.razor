@@ -1,0 +1,37 @@
+@page "/database"
+
+<section>
+    <h1>PostgreSQL connection</h1>
+    <p>Test the connection and check permissions. This test makes no database changes.</p>
+    <form id="database" method="post" action="/install/database/test">
+        <AntiforgeryToken />
+        <div class="fields">
+            <label>Host
+                <input name="Host" value="localhost" required maxlength="253" />
+            </label>
+            <label>Port
+                <input name="Port" type="number" value="5432" min="1" max="65535" required />
+            </label>
+            <label>Database name
+                <input name="DatabaseName" required maxlength="63" placeholder="hydra_shop" />
+            </label>
+            <label class="creation"><input type="checkbox" name="CreateIfMissing" value="yes" checked />
+                Create database if it doesn't exist
+            </label>
+            <label>Username
+                <input name="Username" required maxlength="63" autocomplete="off" />
+            </label>
+            <PasswordField Id="password" Name="Password" Label="Password" />
+        </div>
+        <small>Creation happens only during installation. Remote connections require a trusted TLS certificate.</small>
+        <button type="submit" disabled>Test connection</button>
+        <div role="status" id="result" hidden></div>
+        <div class="actions">
+            <a class="secondary" href="/install/requirements">← System checks</a>
+            <a href="/install/shop">Shop configuration →</a>
+        </div>
+    </form>
+</section>
+<script src="password.js"></script>
+<script src="database.js"></script>
+<script src="draft.js"></script>

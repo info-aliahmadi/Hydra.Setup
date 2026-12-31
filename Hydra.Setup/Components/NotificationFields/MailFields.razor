@@ -1,0 +1,20 @@
+<label class="wide">Mail server
+    <input name="host" required maxlength="253" placeholder="@(Channel + ".example.com")" />
+</label>
+<label>Encryption
+    <select name="security">
+        <option value="StartTls" selected="@(Channel == "smtp")">STARTTLS</option>
+        <option value="SslOnConnect" selected="@(Channel == "imap")">SSL/TLS</option>
+    </select>
+</label>
+<label>Port<input type="number" name="port" required min="1" max="65535" value="@(Channel == "smtp" ? 587 : 993)" /></label>
+@if (Channel == "imap")
+{
+    <label class="wide shared"><input type="checkbox" name="shared" /> Use SMTP credentials</label>
+}
+<label>Username<input name="username" required maxlength="254" autocomplete="off" /></label>
+<PasswordField Id="@($"{Channel}-password")" Name="password" Label="Password" />
+
+@code {
+    [Parameter, EditorRequired] public string Channel { get; set; } = "";
+}

@@ -1,0 +1,31 @@
+<div class="setup-progress" aria-label="Setup progress" role="group">
+    <div class="step-track">@StepList</div>
+    <details>
+        <summary>
+            <span class="step-count">Step @(Index + 1) of @Steps.Count</span>
+            <strong>@Steps[Index].Label@if (Steps[Index].Requirement is { } requirement)
+                {<small class="step-kind">@requirement</small>}</strong>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+            </svg>
+            <progress aria-label="Current setup step" value="@(Index + 1)" max="@Steps.Count"></progress>
+        </summary>
+        @StepList
+    </details>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<SetupStep> Steps { get; set; } = [];
+    [Parameter, EditorRequired] public int Index { get; set; }
+
+    private RenderFragment StepList => @<ol role="list">
+        @for (var i = 0; i < Steps.Count; i++)
+        {
+            <li class="@(i < Index ? "done" : null)" aria-current="@(i == Index ? "step" : null)">
+                <span aria-hidden="true">@(i < Index ? "✓" : (i + 1).ToString())</span>
+                @Steps[i].Label@if (Steps[i].Requirement is { } kind) {<small class="step-kind">@kind</small>}
+            </li>
+        }
+    </ol>;
+}

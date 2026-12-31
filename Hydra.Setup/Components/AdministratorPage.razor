@@ -1,0 +1,32 @@
+@page "/administrator"
+
+<section>
+    <h1>Administrator account</h1>
+    <p>Set up the first shop administrator. Use this email to sign in to the dashboard.</p>
+    <form id="administrator" method="post" action="/install/administrator/save">
+        <AntiforgeryToken />
+        <div class="shop-fields">
+            <label class="wide">Full name
+                <input name="Name" dir="auto" required maxlength="100" autocomplete="name" />
+            </label>
+            <label>Sign-in email
+                <input name="Email" type="email" required maxlength="254" autocomplete="username" placeholder="admin@example.com" />
+            </label>
+            <label>Phone number (optional)
+                <input name="Phone" type="tel" maxlength="16" autocomplete="tel" placeholder="+989123456789" />
+            </label>
+            <PasswordField Id="admin-password" Name="Password" Label="Password" MinLength="12" />
+            <PasswordField Id="confirmation" Name="ConfirmPassword" Label="Confirm password" MinLength="12" />
+        </div>
+        <small>Use at least 12 characters. Saving keeps an encrypted draft for this session. No account is created yet.</small>
+        <button type="submit" disabled>Save administrator</button>
+        <div id="result" role="status" hidden></div>
+        <div class="actions">
+            <a class="secondary" href="/install/wallet">← Wallet and gift cards</a>
+            <a href="/install/review">Review →</a>
+        </div>
+    </form>
+</section>
+<script src="password.js"></script>
+<script src="administrator.js"></script>
+<script src="draft.js"></script>

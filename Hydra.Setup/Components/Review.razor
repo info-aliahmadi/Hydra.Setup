@@ -1,0 +1,122 @@
+@page "/review"
+@inject ConfigurationReview Reviewer
+@inject SystemChecks Checks
+@inject Hydra.Setup.Services.Generation.ConfigurationStage Stage
+@inject Hydra.Setup.Services.Initialization.DatabaseInitialization Database
+@{
+    var session = Context.Request.Cookies["Hydra.Setup"]!;
+    const string language = "en";
+    var culture = System.Globalization.CultureInfo.GetCultureInfo(language);
+    string Text(string key) => Labels.GetString(key, culture) ?? key;
+    var sections = Reviewer.Build(Context.Request.Cookies["Hydra.Setup"]!);
+    var issues = Checks.Run().Where(check => !check.Ready).ToArray();
+    var skippedChecks = Reviewer.Skipped(Context.Request.Cookies["Hydra.Setup"]!, "requirements");
+    var pending = sections.Count(s => !s.Ready) + (issues.Length == 0 || skippedChecks ? 0 : 1);
+    var preview = pending == 0 ? Stage.Preview(session) : null;
+    var direction = culture.TextInfo.IsRightToLeft ? "rtl" : "ltr";
+}
+<section class="review">
+    <h1 dir="@direction">@Text("Review")</h1>
+    <p>Check your choices before installation. Passwords are hidden.</p>
+    <div class="summary">
+        <strong>@(pending switch { 0 => "Configuration ready for review", 1 => "1 section needs attention", _ => $"{pending} sections need attention" })</strong>
+        <div dir="@direction">@Text("Hint")</div>
+    </div>
+    <article>
+        <strong>System checks</strong>
+        <a href="/install/requirements">@(skippedChecks ? $"Skipped ({issues.Length} issues)" : issues.Length == 0 ? "Passed" : "Review checks") →</a>
+    </article>
+    @foreach (var part in sections)
+    {
+        <div class="review-section">
+            <h2>@part.Title <a href="@part.Path" aria-label="Edit @part.Title">Edit</a></h2>
+            <dl>
+                @foreach (var row in part.Rows)
+                {
+                    <dt>@row.Label</dt>
+                    <dd dir="auto">@(string.IsNullOrWhiteSpace(row.Value) ? "—" : row.Value)</dd>
+                }
+            </dl>
+            <div class="@(part.Ready ? "ok" : "issue")">@part.Status</div>
+        </div>
+    }
+    <div class="review-section" id="configuration" dir="@direction" lang="@language">
+        <h2>@Text("Title")</h2>
+        @if (Context.Request.Query["generation"] == "failed")
+        {
+            <p class="issue" role="alert">@Text("Failed")</p>
+        }
+        @if (preview != null)
+        {
+            <strong class="ok" role="status">@Text("Ready")</strong>
+            <dl>
+                <dt>@Text("Files")</dt>
+                <dd dir="ltr">appsettings.Production.json<br />.env.production<br />installation.seed.json</dd>
+                <dt>@Text("Currency")</dt>
+                <dd>@(preview.Currency switch { "IRT" => "Toman", "IRR" => "Rial", _ => preview.Currency })</dd>
+                <dt>@Text("Payment")</dt>
+                <dd>@(string.IsNullOrEmpty(preview.Provider) ? Text("Disabled") : preview.Provider)</dd>
+            </dl>
+            <p dir="ltr">@preview.Origin<br />@(preview.Origin + "/api")<br />@(preview.Origin + "/internal/auth")</p>
+            @if (!Database.Completed) { <p>@Text("Private")</p> }
+        }
+        else if (pending == 0)
+        {
+            <form method="post" action="/install/configuration/generate">
+                <AntiforgeryToken />
+                <button type="submit">@Text("Generate")</button>
+            </form>
+        }
+        else
+        {
+            <p>@Text("Pending")</p>
+            <button type="button" disabled>@Text("Generate")</button>
+        }
+    </div>
+    <div class="review-section" id="initialization" dir="@direction" lang="@language">
+        <h2>@Text("Initialize") <a href="/install/progress">@Text("ProgressTitle") →</a></h2>
+        @if (Database.Running)
+        {
+            <p role="status">@Text("Busy")</p>
+        }
+        else if (Database.Completed)
+        {
+            <p class="ok" role="status">@Text("Initialized")</p>
+        }
+        else
+        {
+            @if (Database.ResultKey is { } problem)
+            {
+                <p class="issue" role="alert">@Text(problem)</p>
+            }
+            @if (preview != null)
+            {
+                <p>@Text("Explain")</p>
+                <form method="post" action="/install/database/initialize">
+                    <AntiforgeryToken />
+                    <input type="hidden" name="revision" value="@Stage.Revision(session)" />
+                    <label><input type="checkbox" name="confirm" value="yes" required /> @Text("ConfirmDatabase")</label>
+                    <button type="submit">@Text("Initialize")</button>
+                </form>
+            }
+            else
+            {
+                <p>@Text("GenerateFirst")</p>
+            }
+        }
+    </div>
+    @if (!Database.Completed && !Database.Running)
+    {
+    <div class="actions">
+        <a class="secondary" href="administrator">← Administrator</a>
+        @if (pending > 0)
+        {
+            <a href="@(!skippedChecks && issues.Length > 0 ? "requirements" : sections.First(s => !s.Ready).Path)">Resolve next issue →</a>
+        }
+    </div>
+    }
+</section>
+@code {
+    private static readonly System.Resources.ResourceManager Labels = new("Hydra.Setup.Resources.Generation", typeof(Review).Assembly);
+    [CascadingParameter] private HttpContext Context { get; set; } = default!;
+}

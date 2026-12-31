@@ -1,0 +1,30 @@
+@* Standalone because the installer and its static assets are already locked. *@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@Finish.Text("CompleteTitle")</title>
+    <style>
+        body{font:16px/1.6 system-ui;background:#f4f7fe;color:#1b254b;display:grid;place-items:center;min-height:95vh}
+        main{border-radius:22px;background:white;padding:clamp(22px,5vw,50px);max-width:32rem;box-shadow:0 14px 40px #7090b022}
+        strong{color:#087858}nav{display:flex;gap:12px;flex-wrap:wrap}
+        a{background:#4318ff;color:white;font-weight:600;text-decoration:none;padding:12px 20px;border-radius:12px}
+        a+a{background:#f0edff;color:#4318ff}
+    </style>
+</head>
+<body>
+    <main>
+        <strong>✓ @Finish.Text("Locked")</strong>
+        <h1>@Finish.Text("CompleteTitle")</h1>
+        <p>@Finish.Text("CompleteDescription")</p>
+        <nav>
+            <a href="@Origin">@Finish.Text("OpenShop")</a>
+            <a href="@(Origin + "/dashboard")">@Finish.Text("OpenAdmin")</a>
+        </nav>
+    </main>
+</body>
+</html>
+@code {
+    [Parameter, EditorRequired] public string Origin { get; set; } = "";
+}

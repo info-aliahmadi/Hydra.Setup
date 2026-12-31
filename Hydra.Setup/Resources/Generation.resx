@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Title" xml:space="preserve"><value>Production configuration</value></data>
+  <data name="Hint" xml:space="preserve"><value>Generate the configuration after reviewing all required steps. No installation changes will be applied.</value></data>
+  <data name="Generate" xml:space="preserve"><value>Generate configuration</value></data>
+  <data name="Ready" xml:space="preserve"><value>Configuration generated</value></data>
+  <data name="Failed" xml:space="preserve"><value>Could not generate configuration. Check your saved settings and try again.</value></data>
+  <data name="Private" xml:space="preserve"><value>Files are encrypted in this setup session. Closing the installer process or session expiry discards them. No database or live files were changed.</value></data>
+  <data name="Disabled" xml:space="preserve"><value>Disabled</value></data>
+  <data name="Payment" xml:space="preserve"><value>Payment provider</value></data>
+  <data name="Currency" xml:space="preserve"><value>Currency</value></data>
+  <data name="Files" xml:space="preserve"><value>Prepared files</value></data>
+  <data name="Review" xml:space="preserve"><value>Configuration review</value></data>
+  <data name="Pending" xml:space="preserve"><value>Resolve the sections above before generating the files.</value></data>
+  <data name="Initialize" xml:space="preserve"><value>Initialize database</value></data>
+  <data name="Explain" xml:space="preserve"><value>This creates the database if requested, applies migrations and saves your administrator, settings and product options. An encrypted deployment package will be retained on this server.</value></data>
+  <data name="ConfirmDatabase" xml:space="preserve"><value>I confirm the database shown above is the target for this new shop.</value></data>
+  <data name="GenerateFirst" xml:space="preserve"><value>Generate configuration to enable database initialization.</value></data>
+  <data name="Initialized" xml:space="preserve"><value>Database initialized. The administrator, settings and product options are saved. Deployment is still pending.</value></data>
+  <data name="Stale" xml:space="preserve"><value>The configuration has changed or expired. Generate it again.</value></data>
+  <data name="InvalidTarget" xml:space="preserve"><value>Check the target database name and configuration.</value></data>
+  <data name="NotEmpty" xml:space="preserve"><value>This database is already in use. Choose an empty database.</value></data>
+  <data name="Busy" xml:space="preserve"><value>Database initialization is running. Refresh to check its status.</value></data>
+  <data name="Missing" xml:space="preserve"><value>Database not found. Check the name or enable creation.</value></data>
+  <data name="Access" xml:space="preserve"><value>Check PostgreSQL connectivity and permissions.</value></data>
+  <data name="Migration" xml:space="preserve"><value>Migrations failed. Check database permissions before retrying.</value></data>
+  <data name="Owner" xml:space="preserve"><value>Administrator creation failed. Check the account and password.</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>The backend worker is unavailable. Check the backend directory and the execute permission on Hydra.Web.</value></data>
+  <data name="InitializeFailed" xml:space="preserve"><value>Initialization could not finish. Check the installation settings and retry.</value></data>
+  <data name="ProgressTitle" xml:space="preserve"><value>Installation progress</value></data>
+  <data name="InProgress" xml:space="preserve"><value>Installation continues if you refresh or close this page.</value></data>
+  <data name="Interrupted" xml:space="preserve"><value>Installation was interrupted. Resume the last confirmed configuration.</value></data>
+  <data name="StepPrepared" xml:space="preserve"><value>Prepare configuration</value></data>
+  <data name="StepConnect" xml:space="preserve"><value>Connect to PostgreSQL</value></data>
+  <data name="StepClaim" xml:space="preserve"><value>Check and lock the database</value></data>
+  <data name="StepMigrate" xml:space="preserve"><value>Apply database migrations</value></data>
+  <data name="StepSettings" xml:space="preserve"><value>Initialize shop settings</value></data>
+  <data name="StepVariants" xml:space="preserve"><value>Configure product variants</value></data>
+  <data name="StepAdministrator" xml:space="preserve"><value>Create administrator</value></data>
+  <data name="StepVerify" xml:space="preserve"><value>Verify and commit changes</value></data>
+  <data name="Done" xml:space="preserve"><value>Done</value></data>
+  <data name="Working" xml:space="preserve"><value>Running</value></data>
+  <data name="Stopped" xml:space="preserve"><value>Stopped</value></data>
+  <data name="Waiting" xml:space="preserve"><value>Pending</value></data>
+  <data name="Reconnect" xml:space="preserve"><value>Connection lost. Reconnecting…</value></data>
+  <data name="RetryFailed" xml:space="preserve"><value>Reload and check your password length before retrying.</value></data>
+  <data name="ResumeHint" xml:space="preserve"><value>Applied migrations are preserved. Uncommitted steps run again. Enter at least 12 characters for the administrator password. An existing account will never be reset.</value></data>
+  <data name="OwnerPassword" xml:space="preserve"><value>Administrator password</value></data>
+  <data name="Retry" xml:space="preserve"><value>Resume installation</value></data>
+  <data name="Correct" xml:space="preserve"><value>Edit database settings</value></data>
+  <data name="CheckDeployment" xml:space="preserve"><value>Verify deployment</value></data>
+  <data name="FinishTitle" xml:space="preserve"><value>Finish installation</value></data>
+  <data name="FinishDescription" xml:space="preserve"><value>Check the installed services before permanently closing setup. These checks use the local services and do not test public DNS or HTTPS.</value></data>
+  <data name="DatabaseReady" xml:space="preserve"><value>Database initialization</value></data>
+  <data name="ApiReady" xml:space="preserve"><value>Backend and administrator</value></data>
+  <data name="HomeReady" xml:space="preserve"><value>Storefront and configuration</value></data>
+  <data name="LoginReady" xml:space="preserve"><value>Sign-in page</value></data>
+  <data name="UnavailableService" xml:space="preserve"><value>Not ready</value></data>
+  <data name="FinishPending" xml:space="preserve"><value>Complete database initialization first. Nothing has been locked.</value></data>
+  <data name="FinishFailed" xml:space="preserve"><value>Setup could not be locked. Check the services and try again.</value></data>
+  <data name="ConfirmFinish" xml:space="preserve"><value>I have verified access to the dashboard and understand that setup will permanently close.</value></data>
+  <data name="LockSetup" xml:space="preserve"><value>Finish and lock setup</value></data>
+  <data name="DeployFirst" xml:space="preserve"><value>Start the backend with the generated settings file and the storefront with its runtime environment. You can reuse the same application build. Setup remains available while you resolve any issues.</value></data>
+  <data name="CheckAgain" xml:space="preserve"><value>Run checks again</value></data>
+  <data name="CompleteTitle" xml:space="preserve"><value>Installation complete</value></data>
+  <data name="CompleteDescription" xml:space="preserve"><value>Your shop is ready. Setup credentials have been revoked and the installation wizard has closed. Bookmark the dashboard for future changes.</value></data>
+  <data name="Locked" xml:space="preserve"><value>Setup locked</value></data>
+  <data name="OpenShop" xml:space="preserve"><value>Visit storefront</value></data>
+  <data name="OpenAdmin" xml:space="preserve"><value>Open dashboard</value></data>
+</root>

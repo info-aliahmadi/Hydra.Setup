@@ -1,0 +1,74 @@
+@page "/shipping"
+@using Hydra.Setup.Services.Shipping
+@inject ConfigurationReview Drafts
+@{
+    var currency = Drafts.ShopCurrency(Context.Request.Cookies["Hydra.Setup"]!);
+}
+
+<section class="shipping">
+    <h1>Shipping configuration</h1>
+    <p>Set the delivery fee and choose when customers pay it.</p>
+    <form id="shipping" method="post" inert>
+        <AntiforgeryToken />
+        <input type="hidden" name="currency" value="@currency" />
+        <div class="delivery">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 17H2V5h13v12H7m8-9h4l3 5v4h-1m-6 0h2m-2-4h7" />
+                <circle cx="5" cy="17" r="2" /><circle cx="19" cy="17" r="2" />
+            </svg>
+            <strong>Standard shipping</strong><span>Ground</span>
+        </div>
+        <div class="columns">
+            <div class="shop-fields">
+                <label class="wide">Shipping policy
+                    <select name="policy">
+                        <option value="Free">Free shipping</option>
+                        <option value="FixedRate">Fixed rate</option>
+                    </select>
+                </label>
+                <div id="rates" class="wide shop-fields">
+                    <label class="wide">Shipping fee (@currency)
+                        <input name="cost" type="number" inputmode="decimal" max="99999999999999" />
+                    </label>
+                    <label class="wide threshold-toggle">
+                        <input type="checkbox" name="thresholdEnabled" />
+                        Offer free shipping above a threshold
+                    </label>
+                    <label class="wide" id="threshold-field">Free shipping from (@currency)
+                        <input name="threshold" type="number" inputmode="decimal" max="99999999999999" />
+                        <small>Based on the subtotal after discounts, before gift wrap and store credit.</small>
+                    </label>
+                    <label class="wide">When is shipping paid?
+                        <select name="paymentMode">
+                            @foreach (var mode in ShippingDraft.Modes)
+                            {
+                                <option value="@mode.Key">@mode.Value</option>
+                            }
+                        </select>
+                    </label>
+                </div>
+            </div>
+            <aside aria-labelledby="preview-title">
+                <h2 id="preview-title">Delivery preview</h2>
+                <p id="preview-policy"></p>
+                <table>
+                    <thead><tr><th>Subtotal</th><th>Shipping fee</th></tr></thead>
+                    <tbody id="examples"></tbody>
+                </table>
+                <small id="preview-note" aria-live="polite"></small>
+            </aside>
+        </div>
+        <button type="submit">Save configuration</button>
+        <div id="result" class="result" role="status" hidden></div>
+        <div class="actions">
+            <a class="secondary" href="/install/variants">← Product variants</a>
+            <a class="skip" href="/install/notifications">Skip</a>
+            <a href="/install/notifications">Notifications →</a>
+        </div>
+    </form>
+</section>
+<script type="module" src="shipping.js"></script>
+
+@code {
+    [CascadingParameter] private HttpContext Context { get; set; } = default!;
+}

@@ -1,0 +1,37 @@
+@page "/notifications"
+@using Hydra.Setup.Components.NotificationFields
+@inject ShopDraft Shop
+
+<section class="notifications">
+    <h1>Notifications</h1>
+    <p>Enable the services your shop needs. You can leave all three off and configure them later.</p>
+    <form id="notifications" inert method="post" autocomplete="off">
+        <AntiforgeryToken />
+        <ChannelCard Channel="smtp" Title="Outgoing email" Badge="SMTP"
+                     Description="Order confirmations, email verification and password recovery.">
+            <MailFields Channel="smtp" />
+            <label>Sender name<input name="name" required maxlength="100" value="@Shop.Current.Name" /></label>
+            <label>Sender email<input name="sender" type="email" required maxlength="254" value="@Shop.Current.Email" /></label>
+        </ChannelCard>
+        <ChannelCard Channel="imap" Title="Incoming email" Badge="IMAP"
+                     Description="Connect a mailbox independently of outgoing email.">
+            <MailFields Channel="imap" />
+        </ChannelCard>
+        <ChannelCard Channel="sms" Title="Text messages" Badge="Twilio SMS"
+                     Description="Phone verification and customer alerts.">
+            <label class="wide">Account SID<input name="sid" required maxlength="34" placeholder="AC…" /></label>
+            <PasswordField Id="sms-token" Name="token" Label="Auth token" />
+            <label>Sender number<input name="from" type="tel" required maxlength="16" placeholder="+14155550123" /></label>
+        </ChannelCard>
+        <small>Connection tests are optional. Only the send buttons contact a recipient. Credentials stay in the encrypted setup draft until it expires.</small>
+        <button type="submit">Save configuration</button>
+        <div class="result" id="result" role="status" hidden></div>
+        <div class="actions">
+            <a class="secondary" href="/install/shipping">← Shipping</a>
+            <a class="skip" href="/install/payment">Skip</a>
+            <a href="/install/payment">Payment gateway →</a>
+        </div>
+    </form>
+</section>
+<script src="password.js"></script>
+<script type="module" src="notifications.js"></script>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="ProbeSmtp" xml:space="preserve"><value>تم التحقق من تسجيل الدخول إلى SMTP دون إرسال بريد.</value></data>
+  <data name="ProbeImap" xml:space="preserve"><value>تم التحقق من الوصول للقراءة فقط دون جلب رسائل.</value></data>
+  <data name="ProbeSms" xml:space="preserve"><value>تم التحقق من حساب Twilio دون إرسال رسالة.</value></data>
+  <data name="ProbeEmailSent" xml:space="preserve"><value>قبل الخادم رسالة الاختبار. تحقق من بريد المستلم.</value></data>
+  <data name="ProbeSmsSent" xml:space="preserve"><value>قبلت Twilio رسالة الاختبار. تحقق من هاتف المستلم.</value></data>
+  <data name="ProbeSlow" xml:space="preserve"><value>انتظر ٥ ثوانٍ بين اختبارات الاتصال.</value></data>
+  <data name="ProbeSendSlow" xml:space="preserve"><value>انتظر ٣٠ ثانية بين رسائل الاختبار.</value></data>
+  <data name="ProbeTimeout" xml:space="preserve"><value>انتهت مهلة التحقق. تحقق من التسليم قبل إعادة الإرسال.</value></data>
+  <data name="ProbeTls" xml:space="preserve"><value>فشل TLS. تحقق من الخادم والشهادة ووضع الأمان.</value></data>
+  <data name="ProbeLogin" xml:space="preserve"><value>فشل تسجيل الدخول. تحقق من بيانات الحساب والصلاحيات.</value></data>
+  <data name="ProbeFailed" xml:space="preserve"><value>فشل التحقق. تحقق من الإعدادات والاتصال والتسليم قبل إعادة الإرسال.</value></data>
+  <data name="ProbeEmailInvalid" xml:space="preserve"><value>استخدم بريدًا صالحًا لاسم مستخدم SMTP والمستلم.</value></data>
+  <data name="ProbeSmsInvalid" xml:space="preserve"><value>تحقق من بيانات Twilio وأدخل الأرقام مع + ورمز الدولة.</value></data>
+  <data name="ProbeRecipient" xml:space="preserve"><value>أدخل مستلمًا صالحًا للاختبار.</value></data>
+</root>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="ProbeSmtp" xml:space="preserve"><value>SMTP login verified. No email was sent.</value></data>
+  <data name="ProbeImap" xml:space="preserve"><value>Read-only inbox access verified. No messages were fetched.</value></data>
+  <data name="ProbeSms" xml:space="preserve"><value>Twilio account verified. No SMS was sent.</value></data>
+  <data name="ProbeEmailSent" xml:space="preserve"><value>The server accepted the test email. Check the recipient inbox.</value></data>
+  <data name="ProbeSmsSent" xml:space="preserve"><value>Twilio accepted the test SMS. Check the recipient phone.</value></data>
+  <data name="ProbeSlow" xml:space="preserve"><value>Wait 5 seconds between connection checks.</value></data>
+  <data name="ProbeSendSlow" xml:space="preserve"><value>Wait 30 seconds between test messages.</value></data>
+  <data name="ProbeTimeout" xml:space="preserve"><value>Verification timed out. Check delivery before retrying a send.</value></data>
+  <data name="ProbeTls" xml:space="preserve"><value>TLS failed. Check the server, certificate and security mode.</value></data>
+  <data name="ProbeLogin" xml:space="preserve"><value>Login failed. Check credentials and permissions.</value></data>
+  <data name="ProbeFailed" xml:space="preserve"><value>Verification failed. Check settings and connectivity. Check delivery before retrying a send.</value></data>
+  <data name="ProbeEmailInvalid" xml:space="preserve"><value>Use valid email addresses for the SMTP username and recipient.</value></data>
+  <data name="ProbeSmsInvalid" xml:space="preserve"><value>Check the Twilio credentials and use phone numbers with + and country code.</value></data>
+  <data name="ProbeRecipient" xml:space="preserve"><value>Enter a valid test recipient.</value></data>
+</root>

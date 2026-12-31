@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="ProbeSmtp" xml:space="preserve"><value>ورود به SMTP تأیید شد. ایمیلی ارسال نشد.</value></data>
+  <data name="ProbeImap" xml:space="preserve"><value>دسترسی فقط خواندنی تأیید شد. پیامی دریافت نشد.</value></data>
+  <data name="ProbeSms" xml:space="preserve"><value>حساب Twilio تأیید شد. پیامکی ارسال نشد.</value></data>
+  <data name="ProbeEmailSent" xml:space="preserve"><value>سرور ایمیل آزمایشی را پذیرفت. صندوق گیرنده را بررسی کنید.</value></data>
+  <data name="ProbeSmsSent" xml:space="preserve"><value>پیامک آزمایشی پذیرفته شد. گوشی گیرنده را بررسی کنید.</value></data>
+  <data name="ProbeSlow" xml:space="preserve"><value>بین بررسی‌های اتصال ۵ ثانیه صبر کنید.</value></data>
+  <data name="ProbeSendSlow" xml:space="preserve"><value>بین ارسال‌های آزمایشی ۳۰ ثانیه صبر کنید.</value></data>
+  <data name="ProbeTimeout" xml:space="preserve"><value>زمان بررسی تمام شد. پیش از ارسال مجدد، تحویل را بررسی کنید.</value></data>
+  <data name="ProbeTls" xml:space="preserve"><value>خطای TLS. سرور، گواهی و حالت امنیتی را بررسی کنید.</value></data>
+  <data name="ProbeLogin" xml:space="preserve"><value>ورود ناموفق بود. اطلاعات حساب و دسترسی را بررسی کنید.</value></data>
+  <data name="ProbeFailed" xml:space="preserve"><value>بررسی ناموفق بود. تنظیمات و اتصال را بررسی کنید. پیش از ارسال مجدد، تحویل را بررسی کنید.</value></data>
+  <data name="ProbeEmailInvalid" xml:space="preserve"><value>برای نام کاربری SMTP و گیرنده، ایمیل معتبر وارد کنید.</value></data>
+  <data name="ProbeSmsInvalid" xml:space="preserve"><value>اطلاعات Twilio را بررسی و شماره‌ها را با + و کد کشور وارد کنید.</value></data>
+  <data name="ProbeRecipient" xml:space="preserve"><value>گیرنده معتبر وارد کنید.</value></data>
+</root>

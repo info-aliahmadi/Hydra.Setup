@@ -1,0 +1,62 @@
+@page "/wallet"
+@inject ConfigurationReview Drafts
+@{
+    var terms = Drafts.WalletContext(Context.Request.Cookies["Hydra.Setup"]!);
+}
+<section>
+    <h1>Wallet and gift cards</h1>
+    <p>All amounts use @terms.Currency. @(terms.Provider == null ? "Save an online provider in Payment to enable checkout, top-ups and card purchases." : $"Online purchases use {terms.Provider}.")</p>
+    <form id="wallet" method="post" inert>
+        <AntiforgeryToken />
+        <input type="hidden" name="currency" value="@terms.Currency" />
+        <fieldset>
+            <legend>Store credit</legend>
+            <label><input type="checkbox" name="enabled" /> Enable wallet</label>
+            <label><input type="checkbox" name="checkout" /> Pay for orders with wallet credit</label>
+            <label><input type="checkbox" name="partial" /> Pay the remainder online</label>
+            <small>Turning off the wallet keeps existing balances and history.</small>
+        </fieldset>
+        @foreach (var (key, title) in new[] { ("topUp", "Wallet top-ups"), ("withdrawal", "Bank withdrawals"), ("purchase", "Gift cards") })
+        {
+            <fieldset>
+                <legend>@title</legend>
+                @if (key == "purchase")
+                {
+                    <label><input type="checkbox" name="cards" /> Enable gift cards</label>
+                    <label><input type="checkbox" name="redeem" /> Redeem codes into wallet credit</label>
+                }
+                <label><input type="checkbox" name="@key" /> @(key == "purchase" ? "Sell new gift cards" : "Allow " + title.ToLowerInvariant())</label>
+                @if (key == "withdrawal" && terms.Currency != "IRT")
+                {
+                    <small>Bank withdrawals are available only in IRT.</small>
+                }
+                <div data-range="@key" hidden>
+                    <div class="shop-fields">
+                        <label>Minimum (@terms.Currency)<input inputmode="decimal" name="@(key + "Minimum")" /></label>
+                        <label>Maximum (@terms.Currency)<input inputmode="decimal" name="@(key + "Maximum")" /></label>
+                        <label class="wide">Quick amounts, separated by commas<input name="@(key + "Presets")" /></label>
+                        @if (key == "purchase")
+                        {
+                            <label>Months until expiry<input name="months" inputmode="numeric" /></label>
+                            <label><input type="checkbox" name="neverExpires" /> Never expire</label>
+                            <label><input type="checkbox" name="email" /> Email cards to recipients</label>
+                            @if (!terms.Smtp) { <small class="wide">Save SMTP settings in Notifications to enable email delivery.</small> }
+                        }
+                    </div>
+                </div>
+            </fieldset>
+        }
+        <button type="submit">Save wallet and gift cards</button>
+        <div id="result" class="result" role="status" hidden></div>
+        <div class="actions">
+            <a class="secondary" href="/install/payment">← Payment gateway</a>
+            <a class="skip" href="/install/administrator">Skip</a>
+            <a href="/install/administrator">Administrator →</a>
+        </div>
+    </form>
+</section>
+<script type="module" src="wallet.js"></script>
+
+@code {
+    [CascadingParameter] private HttpContext Context { get; set; } = default!;
+}

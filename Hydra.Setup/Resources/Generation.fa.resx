@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Title" xml:space="preserve"><value>پیکربندی محیط عملیاتی</value></data>
+  <data name="Hint" xml:space="preserve"><value>پس از بررسی مراحل الزامی، پیکربندی را بسازید. نصب هنوز انجام نمی‌شود.</value></data>
+  <data name="Generate" xml:space="preserve"><value>ایجاد پیکربندی</value></data>
+  <data name="Ready" xml:space="preserve"><value>پیکربندی ایجاد شد</value></data>
+  <data name="Failed" xml:space="preserve"><value>ایجاد پیکربندی انجام نشد. تنظیمات ذخیره‌شده را بررسی و دوباره تلاش کنید.</value></data>
+  <data name="Private" xml:space="preserve"><value>فایل‌ها در این نشست رمزگذاری شده‌اند و با پایان نشست یا توقف برنامه نصب حذف می‌شوند. پایگاه داده و فایل‌های فعال تغییری نکرده‌اند.</value></data>
+  <data name="Disabled" xml:space="preserve"><value>غیرفعال</value></data>
+  <data name="Payment" xml:space="preserve"><value>درگاه پرداخت</value></data>
+  <data name="Currency" xml:space="preserve"><value>واحد پول</value></data>
+  <data name="Files" xml:space="preserve"><value>فایل‌های آماده</value></data>
+  <data name="Review" xml:space="preserve"><value>بازبینی پیکربندی</value></data>
+  <data name="Pending" xml:space="preserve"><value>ابتدا موارد بالا را تکمیل کنید.</value></data>
+  <data name="Initialize" xml:space="preserve"><value>راه‌اندازی پایگاه داده</value></data>
+  <data name="Explain" xml:space="preserve"><value>در صورت درخواست، پایگاه داده ساخته می‌شود. تغییرات ساختار، مدیر، تنظیمات و ویژگی‌های محصول ذخیره می‌شوند. بسته رمزگذاری‌شده روی سرور باقی می‌ماند.</value></data>
+  <data name="ConfirmDatabase" xml:space="preserve"><value>تأیید می‌کنم که پایگاه داده بالا برای این فروشگاه جدید است.</value></data>
+  <data name="GenerateFirst" xml:space="preserve"><value>ابتدا پیکربندی را ایجاد کنید.</value></data>
+  <data name="Initialized" xml:space="preserve"><value>پایگاه داده آماده شد. مدیر، تنظیمات و ویژگی‌های محصول ذخیره شدند. استقرار هنوز انجام نشده است.</value></data>
+  <data name="Stale" xml:space="preserve"><value>پیکربندی تغییر کرده یا منقضی شده است. دوباره آن را بسازید.</value></data>
+  <data name="InvalidTarget" xml:space="preserve"><value>نام و تنظیمات پایگاه داده را بررسی کنید.</value></data>
+  <data name="NotEmpty" xml:space="preserve"><value>این پایگاه داده در حال استفاده است. یک پایگاه داده خالی انتخاب کنید.</value></data>
+  <data name="Busy" xml:space="preserve"><value>راه‌اندازی در حال انجام است. برای بررسی وضعیت صفحه را تازه کنید.</value></data>
+  <data name="Missing" xml:space="preserve"><value>پایگاه داده پیدا نشد. نام یا گزینه ایجاد را بررسی کنید.</value></data>
+  <data name="Access" xml:space="preserve"><value>اتصال و مجوزهای PostgreSQL را بررسی کنید.</value></data>
+  <data name="Migration" xml:space="preserve"><value>اعمال تغییرات ساختاری انجام نشد. مجوزها را بررسی کنید.</value></data>
+  <data name="Owner" xml:space="preserve"><value>ایجاد مدیر انجام نشد. اطلاعات حساب و رمز عبور را بررسی کنید.</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>سرویس راه‌اندازی در دسترس نیست. مسیر نصب بک‌اند را بررسی کنید.</value></data>
+  <data name="InitializeFailed" xml:space="preserve"><value>راه‌اندازی کامل نشد. تنظیمات نصب را بررسی و دوباره تلاش کنید.</value></data>
+  <data name="ProgressTitle" xml:space="preserve"><value>پیشرفت نصب</value></data>
+  <data name="InProgress" xml:space="preserve"><value>نصب با بستن یا تازه‌سازی صفحه ادامه می‌یابد.</value></data>
+  <data name="Interrupted" xml:space="preserve"><value>نصب متوقف شد. آخرین پیکربندی تأییدشده را ادامه دهید.</value></data>
+  <data name="StepPrepared" xml:space="preserve"><value>آماده‌سازی پیکربندی</value></data>
+  <data name="StepConnect" xml:space="preserve"><value>اتصال به PostgreSQL</value></data>
+  <data name="StepClaim" xml:space="preserve"><value>بررسی و قفل پایگاه داده</value></data>
+  <data name="StepMigrate" xml:space="preserve"><value>اعمال تغییرات ساختار پایگاه داده</value></data>
+  <data name="StepSettings" xml:space="preserve"><value>راه‌اندازی تنظیمات فروشگاه</value></data>
+  <data name="StepVariants" xml:space="preserve"><value>تنظیم ویژگی‌های محصول</value></data>
+  <data name="StepAdministrator" xml:space="preserve"><value>ایجاد مدیر</value></data>
+  <data name="StepVerify" xml:space="preserve"><value>بررسی و ثبت نهایی تغییرات</value></data>
+  <data name="Done" xml:space="preserve"><value>انجام شد</value></data>
+  <data name="Working" xml:space="preserve"><value>در حال اجرا</value></data>
+  <data name="Stopped" xml:space="preserve"><value>متوقف شد</value></data>
+  <data name="Waiting" xml:space="preserve"><value>در انتظار</value></data>
+  <data name="Reconnect" xml:space="preserve"><value>اتصال قطع شد. در حال اتصال مجدد…</value></data>
+  <data name="RetryFailed" xml:space="preserve"><value>صفحه را تازه کنید و طول رمز را بررسی کنید.</value></data>
+  <data name="ResumeHint" xml:space="preserve"><value>تغییرات ساختاری ثبت‌شده حفظ می‌شوند. مراحل ثبت‌نشده دوباره اجرا می‌شوند. رمز مدیر را با حداقل ۱۲ نویسه وارد کنید. رمز حساب موجود تغییر نمی‌کند.</value></data>
+  <data name="OwnerPassword" xml:space="preserve"><value>رمز عبور مدیر</value></data>
+  <data name="Retry" xml:space="preserve"><value>ادامه نصب</value></data>
+  <data name="Correct" xml:space="preserve"><value>ویرایش تنظیمات پایگاه داده</value></data>
+</root>

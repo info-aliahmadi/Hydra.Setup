@@ -1,0 +1,58 @@
+@page "/shop"
+@inject ShopDraft Draft
+@{
+    var shop = Draft.Current;
+}
+<section>
+    <h1>Shop configuration</h1>
+    <p>Set your storefront identity and regional preferences.</p>
+    <form id="shop" action="/install/shop/save" method="post" enctype="multipart/form-data">
+        <AntiforgeryToken />
+        <div class="brand">
+            <div class="mark">
+                <img id="logo" src="@shop.Logo" hidden="@(shop.Logo == null)" alt="Shop logo" />
+                <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M4 10v11h16V10M2 9l3-6h14l3 6a3.4 3.4 0 0 1-6.7 0 3.3 3.3 0 0 1-6.6 0A3.4 3.4 0 0 1 2 9ZM9 21v-6h6v6"/>
+                </svg>
+            </div>
+            <div>
+                <label class="upload">Choose logo<input type="file" name="Logo" accept="image/png,image/jpeg" /></label>
+                <input type="hidden" name="RemoveLogo" value="no" />
+                <button type="button" id="remove" hidden="@(shop.Logo == null)">Remove</button>
+                <small>Optional · PNG or JPEG up to 1 MB</small>
+            </div>
+        </div>
+        <div class="shop-fields">
+            <label>Shop name<input name="Name" dir="auto" required maxlength="100" value="@shop.Name" placeholder="ClothShop" /></label>
+            <label>Shop domain<input name="Domain" required maxlength="253" value="@shop.Domain" placeholder="shop.example.com" /></label>
+            <label>Contact email<input name="Email" type="email" required maxlength="254" value="@shop.Email" placeholder="hello@example.com" /></label>
+            <label>Default language<select name="Language">
+                @foreach (var entry in ShopDraft.Languages)
+                {
+                    <option value="@entry.Key" selected="@(entry.Key == shop.Language)">@entry.Value</option>
+                }
+            </select></label>
+            <label>Currency<select name="Currency">
+                @foreach (var entry in ShopDraft.Currencies)
+                {
+                    <option value="@entry.Key" selected="@(entry.Key == shop.Currency)">@entry.Value (@entry.Key)</option>
+                }
+            </select></label>
+            <label>Time zone<select name="Zone">
+                @foreach (var zone in ShopDraft.Zones)
+                {
+                    <option selected="@(zone == shop.Zone)">@zone</option>
+                }
+            </select></label>
+        </div>
+        <small>Saved settings last until setup restarts. Your live shop is unchanged.</small>
+        <button type="submit" disabled>Save configuration</button>
+        <div id="result" role="status" hidden></div>
+        <div class="actions">
+            <a href="/install/database" class="secondary">← Database</a>
+            <a href="/install/variants">Product variants →</a>
+        </div>
+    </form>
+</section>
+<script src="shop.js"></script>
+<script src="draft.js"></script>
